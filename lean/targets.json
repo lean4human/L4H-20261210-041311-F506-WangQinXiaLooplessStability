@@ -24,6 +24,30 @@
           "value": "该猜想询问，能否仅借助非二分因子的典范二重覆盖判定任意无自环非平凡图对的稳定性。答案取决于定理 1.4(a) 的逆命题。"
         }
       },
+      "review": {
+        "boundary_cases": "The source imposes no numerical lower bound on the original carriers beyond its graph hypotheses. Connectedness provides nonemptiness. The shared factor must have order strictly greater than one, and auxiliary relations may have diagonal edges.",
+        "correspondence": {
+          "conclusion": "The target places pair stability on the left and first-factor stability on the right of a biconditional. The form permits the proof of either the proposition or its negation.",
+          "correspondence": "Finite vertex types with SimpleGraph structures represent the external factors, and the conjunction of coordinate adjacencies gives their direct product. Graph isomorphisms over the same graph represent automorphisms, and symmetric relations on finite labeled sets represent auxiliary graphs up to isomorphism.",
+          "definitions": "The opening of §1 on page 1 supplies finite undirected graph conventions, direct product adjacency, equation (1), stability via K₂, twin-freeness and coprimality. Definition 1.1 collects the nontriviality conditions.",
+          "hypotheses": "Both factors are finite, undirected, loopless, connected, twin-free and coprime as a pair. Exactly one factor is bipartite and the separate second-factor bipartiteness hypothesis selects it.",
+          "reviewer": "site-review-L53oSnr7UTwrxIh6RU5T4JcgfZx-N49n-eZIn9xOS9c",
+          "scope": "The registration covers the full loopless Conjecture 1.3. Theorem 1.4(a) proves the only-if implication, and parts (b) and (c) give qualified converses. The classification requested by Question 1.2 remains a distinct question.",
+          "source_statement": "Conjecture 1.3 in §1 on printed and PDF page 2 asks whether all nontrivial loopless graph pairs with bipartite second factor have pair stability equivalent to stability of their first factor."
+        },
+        "dependencies": "Target.lean imports Mathlib and defines the product and stability predicates in the frozen file. It uses Mathlib graph isomorphisms, connectedness, bipartiteness and relation isomorphisms. The fixed TrureTuring module enters through the separate proof submission.",
+        "domains": "The universal domain comprises all finite simple graph pairs up to relabeling. The auxiliary factors range over three arbitrary finite symmetric adjacency relations on Fin carriers, with loops permitted.",
+        "evidence": {
+          "audit_sha256": "79239ba8ffe3552ca4ca1cd3ca9a21650e721df81c6240776dc6c95dc07cf69e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a651669b9d1aaf3896b5f789cba84d4463382445147ecefc516b5f0c0094d806"
+        },
+        "nonvacuity": "The fixed TrureTuring declaration uses a connected twin-free nonbipartite graph on twelve vertices and the bipartite four-vertex path. The cited family instance supplies all of Definition 1.1 and is in the quantified domain.",
+        "preparer": "site-publication-8728d5c2084a714081c294a2606aee68bbf62a4b",
+        "reviewer": "site-review-L53oSnr7UTwrxIh6RU5T4JcgfZx-N49n-eZIn9xOS9c",
+        "source_sha256": "aedab8be6ac66e1347e141a7c50565bec91564e4ea2315639ca02db29108b0c4",
+        "target_digest": "4f80ae01a2b0c11d7bc6bb01e0bdcef2dfe9297124e31af5f3be0a052073b478"
+      },
       "source": {
         "authors": [
           "Xiaomeng Wang",
@@ -36,7 +60,7 @@
         "revision": "8728d5c2084a714081c294a2606aee68bbf62a4b",
         "sha256": "aedab8be6ac66e1347e141a7c50565bec91564e4ea2315639ca02db29108b0c4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4f80ae01a2b0c11d7bc6bb01e0bdcef2dfe9297124e31af5f3be0a052073b478"
     }
   }
