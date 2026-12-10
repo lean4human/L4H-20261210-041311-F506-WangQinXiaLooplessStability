@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-041311-F506-WangQinXiaLooplessStability",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\Gamma$ and $\\Sigma$ be finite undirected graphs with no loops or multiple edges. In the direct product $\\Gamma\\times\\Sigma$, vertices $(u,i)$ and $(v,j)$ are adjacent exactly when $u$ is adjacent to $v$ in $\\Gamma$ and $i$ is adjacent to $j$ in $\\Sigma$. The pair $(\\Gamma,\\Sigma)$ is stable if every automorphism of the direct product acts componentwise by automorphisms of the two factors. The graph $\\Gamma$ is stable if $(\\Gamma,K_2)$ is stable, where $K_2$ is the loopless complete graph on two vertices.\n\nFor every nontrivial pair $(\\Gamma,\\Sigma)$ with $\\Sigma$ bipartite, is $(\\Gamma,\\Sigma)$ stable if and only if $\\Gamma$ is stable?",
+          "title": "Wang–Qin–Xia Conjecture 1.3 on the stability of loopless graph pairs",
+          "value": "The conjecture asks whether the canonical double cover of the nonbipartite factor suffices to decide stability for every nontrivial loopless pair. The converse to Theorem 1.4(a) determines the answer."
+        },
+        "zh": {
+          "statement": "设 $\\Gamma$ 和 $\\Sigma$ 为无自环、无重边的有限无向图。在直积 $\\Gamma\\times\\Sigma$ 中，顶点 $(u,i)$ 与 $(v,j)$ 相邻，当且仅当 $u$ 与 $v$ 在 $\\Gamma$ 中相邻且 $i$ 与 $j$ 在 $\\Sigma$ 中相邻。如果直积的每个自同构都由两因子的自同构逐坐标作用给出，就称图对 $(\\Gamma,\\Sigma)$ 稳定。若 $(\\Gamma,K_2)$ 稳定，则称图 $\\Gamma$ 稳定，其中 $K_2$ 是两个顶点的无自环完全图。\n\n对每个非平凡图对 $(\\Gamma,\\Sigma)$，若 $\\Sigma$ 为二分图，$(\\Gamma,\\Sigma)$ 稳定是否当且仅当 $\\Gamma$ 稳定？",
+          "title": "Wang–Qin–Xia 猜想 1.3：无自环图对的稳定性",
+          "value": "该猜想询问，能否仅借助非二分因子的典范二重覆盖判定任意无自环非平凡图对的稳定性。答案取决于定理 1.4(a) 的逆命题。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Xiaomeng Wang",
+          "Yan-Li Qin",
+          "Binzhou Xia"
+        ],
+        "locator": "§1, Conjecture 1.3, printed p. 2 (PDF p. 2). The graph conventions, stability, coprimality, and Definition 1.1 are on p. 1.",
+        "path": "README.md",
+        "prior_credit": "Wang, Qin, and Xia posed Conjecture 1.3. Theorem 1.4(a) proves that pair stability implies graph stability, and Theorem 1.4(b)–(c) gives sufficient conditions for the converse. At the cited fixed revision, TrureTuring gives a stable 12-vertex graph whose pair with the four-vertex path is nontrivially unstable.",
+        "revision": "8728d5c2084a714081c294a2606aee68bbf62a4b",
+        "sha256": "aedab8be6ac66e1347e141a7c50565bec91564e4ea2315639ca02db29108b0c4"
+      },
+      "state": "preparing",
+      "target_digest": "4f80ae01a2b0c11d7bc6bb01e0bdcef2dfe9297124e31af5f3be0a052073b478"
+    }
+  }
 }
