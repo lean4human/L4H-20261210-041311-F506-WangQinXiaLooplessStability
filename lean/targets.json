@@ -33,11 +33,11 @@
         "locator": "§1, Conjecture 1.3, printed p. 2 (PDF p. 2). The graph conventions, stability, coprimality, and Definition 1.1 are on p. 1.",
         "path": "README.md",
         "prior_credit": "Wang, Qin, and Xia posed Conjecture 1.3. Theorem 1.4(a) proves that pair stability implies graph stability, and Theorem 1.4(b)–(c) gives sufficient conditions for the converse. At the cited fixed revision, TrureTuring gives a stable 12-vertex graph whose pair with the four-vertex path is nontrivially unstable.",
-        "revision": "8728d5c2084a714081c294a2606aee68bbf62a4b",
-        "sha256": "aedab8be6ac66e1347e141a7c50565bec91564e4ea2315639ca02db29108b0c4"
+        "revision": "54112c748c5d4cdd681ff64fed3bee94c47360ab",
+        "sha256": "73a78bf5efe89cfc4dd69d8de7e6e3b21a52775bf466896768dc3b2584edc6e7"
       },
       "state": "preparing",
-      "target_digest": "4f80ae01a2b0c11d7bc6bb01e0bdcef2dfe9297124e31af5f3be0a052073b478"
+      "target_digest": "3c7dbc837e4f8ba17ec80d2bebc6d9a4c18eb41ab7c17f9cea743c93bae7f90a"
     }
   }
 }
