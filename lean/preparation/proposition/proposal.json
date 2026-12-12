@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\Gamma$ and $\\Sigma$ be finite undirected graphs with no loops or multiple edges.",
+      "id": "finite-loopless-graphs",
+      "lean_fragment": "  ∀ (V W : Type) [Fintype V] [Fintype W] (Γ : SimpleGraph V) (sigma : SimpleGraph W),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the direct product $\\Gamma\\times\\Sigma$, vertices $(u,i)$ and $(v,j)$ are adjacent exactly when $u$ is adjacent to $v$ in $\\Gamma$ and $i$ is adjacent to $j$ in $\\Sigma$.",
+      "id": "direct-product",
+      "lean_fragment": "def WangQinXiaLoopless.directProduct {V W : Type}\n    (G : SimpleGraph V) (H : SimpleGraph W) : SimpleGraph (V × W) where\n  Adj x y := G.Adj x.1 y.1 ∧ H.Adj x.2 y.2\n  symm := ⟨fun _ _ h => ⟨h.1.symm, h.2.symm⟩⟩\n  loopless := ⟨fun _ h => G.irrefl h.1⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The pair $(\\Gamma,\\Sigma)$ is stable if every automorphism of the direct product acts componentwise by automorphisms of the two factors.",
+      "id": "pair-stability",
+      "lean_fragment": "def WangQinXiaLoopless.StablePair {V W : Type} (G : SimpleGraph V) (H : SimpleGraph W) : Prop :=\n  ∀ f : WangQinXiaLoopless.directProduct G H ≃g WangQinXiaLoopless.directProduct G H,\n    ∃ (α : G ≃g G) (β : H ≃g H), ∀ p : V × W, f p = (α p.1, β p.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The graph $\\Gamma$ is stable if $(\\Gamma,K_2)$ is stable, where $K_2$ is the loopless complete graph on two vertices.",
+      "id": "graph-stability",
+      "lean_fragment": "def WangQinXiaLoopless.StableGraph {V : Type} (G : SimpleGraph V) : Prop :=\n  WangQinXiaLoopless.StablePair G (⊤ : SimpleGraph (Fin 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A graph is twin-free if distinct vertices have distinct open neighborhoods.",
+      "id": "twin-free",
+      "lean_fragment": "def WangQinXiaLoopless.TwinFree {V : Type} (G : SimpleGraph V) : Prop :=\n  Function.Injective G.neighborSet",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Coprimality means that there are no finite undirected graphs $\\Delta,\\Gamma',\\Sigma'$ with $|V(\\Delta)|>1$, $\\Gamma\\cong\\Gamma'\\times\\Delta$, and $\\Sigma\\cong\\Sigma'\\times\\Delta$. Loops are allowed in all three auxiliary graphs.",
+      "id": "direct-coprimality",
+      "lean_fragment": "def WangQinXiaLoopless.Coprime {V W : Type} (G : SimpleGraph V) (H : SimpleGraph W) : Prop :=\n  ¬ ∃ (d a b : ℕ) (F : Fin d → Fin d → Prop)\n      (G' : Fin a → Fin a → Prop) (H' : Fin b → Fin b → Prop),\n    1 < d ∧ Symmetric F ∧ Symmetric G' ∧ Symmetric H' ∧\n      Nonempty (RelIso G.Adj (fun x y : Fin a × Fin d => G' x.1 y.1 ∧ F x.2 y.2)) ∧\n      Nonempty (RelIso H.Adj (fun x y : Fin b × Fin d => H' x.1 y.1 ∧ F x.2 y.2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A pair is nontrivial when both graphs are connected and twin-free, they are coprime with respect to the direct product, and exactly one is bipartite.",
+      "id": "nontrivial",
+      "lean_fragment": "def WangQinXiaLoopless.Nontrivial {V W : Type} (G : SimpleGraph V) (H : SimpleGraph W) : Prop :=\n  WangQinXiaLoopless.Coprime G H ∧ G.Connected ∧ H.Connected ∧\n    WangQinXiaLoopless.TwinFree G ∧ WangQinXiaLoopless.TwinFree H ∧\n    ((G.IsBipartite ∧ ¬ H.IsBipartite) ∨ (¬ G.IsBipartite ∧ H.IsBipartite))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every nontrivial pair $(\\Gamma,\\Sigma)$ with $\\Sigma$ bipartite, is $(\\Gamma,\\Sigma)$ stable if and only if $\\Gamma$ is stable?",
+      "id": "conjecture-biconditional",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (V W : Type) [Fintype V] [Fintype W] (Γ : SimpleGraph V) (sigma : SimpleGraph W),\n    WangQinXiaLoopless.Nontrivial Γ sigma → sigma.IsBipartite →\n      (WangQinXiaLoopless.StablePair Γ sigma ↔ WangQinXiaLoopless.StableGraph Γ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-54112c748c5d4cdd681ff64fed3bee94c47360ab",
+  "reading": {
+    "en": {
+      "contribution": "The formalization retains the full equivalence and each nontriviality condition. Its coprimality test allows loops in the common factor and both cofactors. Single-graph stability is defined using the complete loopless graph on two vertices.",
+      "credit": "Xiaomeng Wang, Yan-Li Qin, and Binzhou Xia posed the conjecture. They prove that pair stability implies first-graph stability and give sufficient conditions for the converse. The cited Trureturing refutation uses a stable graph on twelve vertices and a path on four vertices.",
+      "motivation": "A direct product can have automorphisms beyond those induced by its factors. The conjecture asks whether first-graph stability and pair stability coincide for every nontrivial loopless pair with a bipartite second graph.",
+      "statement": "Let $\\Gamma$ and $\\Sigma$ be finite undirected graphs with no loops or multiple edges. In the direct product $\\Gamma\\times\\Sigma$, vertices $(u,i)$ and $(v,j)$ are adjacent exactly when $u$ is adjacent to $v$ in $\\Gamma$ and $i$ is adjacent to $j$ in $\\Sigma$. The pair $(\\Gamma,\\Sigma)$ is stable if every automorphism of the direct product acts componentwise by automorphisms of the two factors. The graph $\\Gamma$ is stable if $(\\Gamma,K_2)$ is stable, where $K_2$ is the loopless complete graph on two vertices.\n\nFor every nontrivial pair $(\\Gamma,\\Sigma)$ with $\\Sigma$ bipartite, is $(\\Gamma,\\Sigma)$ stable if and only if $\\Gamma$ is stable?",
+      "title": "Wang–Qin–Xia Conjecture 1.3 on the stability of loopless graph pairs"
+    },
+    "zh": {
+      "contribution": "形式化保留原猜想的双向等价和全部非平凡条件。检验互素性时，共同因子与两个余因子都可以有自环。单图的稳定性通过它与两个顶点的无自环完全图组成的图对定义。",
+      "credit": "Xiaomeng Wang、Yan-Li Qin 与 Binzhou Xia 提出这一猜想。他们证明图对稳定蕴含第一因子稳定，并给出逆向成立的充分条件。所引 Trureturing 声明用十二顶点稳定图和四顶点路径组成的反例否证逆向蕴含。",
+      "motivation": "图的直积可能具有无法由两因子逐坐标作用给出的自同构。作者询问，对每个第二因子为二分图的非平凡无自环图对，第一因子的稳定性是否恰好刻画图对的稳定性。",
+      "statement": "设 $\\Gamma$ 和 $\\Sigma$ 为无自环、无重边的有限无向图。在直积 $\\Gamma\\times\\Sigma$ 中，顶点 $(u,i)$ 与 $(v,j)$ 相邻，当且仅当 $u$ 与 $v$ 在 $\\Gamma$ 中相邻且 $i$ 与 $j$ 在 $\\Sigma$ 中相邻。如果直积的每个自同构都由两因子的自同构逐坐标作用给出，就称图对 $(\\Gamma,\\Sigma)$ 稳定。若 $(\\Gamma,K_2)$ 稳定，则称图 $\\Gamma$ 稳定，其中 $K_2$ 是两个顶点的无自环完全图。\n\n对每个非平凡图对 $(\\Gamma,\\Sigma)$，若 $\\Sigma$ 为二分图，$(\\Gamma,\\Sigma)$ 稳定是否当且仅当 $\\Gamma$ 稳定？",
+      "title": "Wang–Qin–Xia 猜想 1.3：无自环图对的稳定性"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-041311-F506-WangQinXiaLooplessStability",
+  "review_scope": {
+    "boundary_cases": "The common factor order is strictly greater than one. Connectedness excludes empty factors, and the remaining conditions still apply to singleton inputs.",
+    "correspondence": {
+      "conclusion": "The target states both directions of the equivalence. Theorem One Point Four gives the direction from pair stability and gives conditional converses.",
+      "correspondence": "Finite types, arbitrary symmetric auxiliary relations, relation isomorphisms, and graph automorphisms implement the corresponding source notions.",
+      "definitions": "The direct product uses an edge in each coordinate. Stability means each automorphism is componentwise. For one graph the partner is the complete graph on two vertices.",
+      "hypotheses": "Both graphs are finite, loopless, connected and twin-free. They are coprime for the direct product, and the second is the unique bipartite factor.",
+      "reviewer": "site-review-GpsrpyKH7GzG7O_AKsqsJv8kSrJCei_93E5iDRcFhQI",
+      "scope": "The assertion is the loopless conjecture on page two. The related classification and criterion questions have independent open scopes.",
+      "source_statement": "Wang, Qin, and Xia ask for the equivalence between pair stability and first-graph stability in every nontrivial loopless pair with bipartite second graph."
+    },
+    "dependencies": "The target uses Mathlib and its own declarations for direct product, twin-freeness, coprimality, both kinds of stability, and nontriviality.",
+    "domains": "The inputs are finite undirected loopless simple graphs. All three auxiliary graphs in the coprimality test may have loops.",
+    "nonvacuity": "The triangle paired with the complete two-vertex graph satisfies the hypotheses. The archived refutation exhibits a separate qualifying twelve-by-four example.",
+    "preparer": "site-publication-54112c748c5d4cdd681ff64fed3bee94c47360ab",
+    "reviewer": "site-review-GpsrpyKH7GzG7O_AKsqsJv8kSrJCei_93E5iDRcFhQI",
+    "source_sha256": "73a78bf5efe89cfc4dd69d8de7e6e3b21a52775bf466896768dc3b2584edc6e7",
+    "target_digest": "3c7dbc837e4f8ba17ec80d2bebc6d9a4c18eb41ab7c17f9cea743c93bae7f90a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Xiaomeng Wang",
+      "Yan-Li Qin",
+      "Binzhou Xia"
+    ],
+    "locator": "§1, Conjecture 1.3, printed p. 2 (PDF p. 2). The graph conventions, stability, coprimality, and Definition 1.1 are on p. 1.",
+    "path": "README.md",
+    "prior_credit": "Wang, Qin, and Xia posed Conjecture 1.3. Theorem 1.4(a) proves that pair stability implies graph stability, and Theorem 1.4(b)–(c) gives sufficient conditions for the converse. At the cited fixed revision, TrureTuring gives a stable 12-vertex graph whose pair with the four-vertex path is nontrivially unstable.",
+    "revision": "54112c748c5d4cdd681ff64fed3bee94c47360ab",
+    "sha256": "73a78bf5efe89cfc4dd69d8de7e6e3b21a52775bf466896768dc3b2584edc6e7"
+  },
+  "source_digest": "73a78bf5efe89cfc4dd69d8de7e6e3b21a52775bf466896768dc3b2584edc6e7",
+  "sources": {
+    "README.md": {
+      "sha256": "73a78bf5efe89cfc4dd69d8de7e6e3b21a52775bf466896768dc3b2584edc6e7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef WangQinXiaLoopless.directProduct {V W : Type}\n    (G : SimpleGraph V) (H : SimpleGraph W) : SimpleGraph (V × W) where\n  Adj x y := G.Adj x.1 y.1 ∧ H.Adj x.2 y.2\n  symm := ⟨fun _ _ h => ⟨h.1.symm, h.2.symm⟩⟩\n  loopless := ⟨fun _ h => G.irrefl h.1⟩\n\ndef WangQinXiaLoopless.TwinFree {V : Type} (G : SimpleGraph V) : Prop :=\n  Function.Injective G.neighborSet\n\ndef WangQinXiaLoopless.Coprime {V W : Type} (G : SimpleGraph V) (H : SimpleGraph W) : Prop :=\n  ¬ ∃ (d a b : ℕ) (F : Fin d → Fin d → Prop)\n      (G' : Fin a → Fin a → Prop) (H' : Fin b → Fin b → Prop),\n    1 < d ∧ Symmetric F ∧ Symmetric G' ∧ Symmetric H' ∧\n      Nonempty (RelIso G.Adj (fun x y : Fin a × Fin d => G' x.1 y.1 ∧ F x.2 y.2)) ∧\n      Nonempty (RelIso H.Adj (fun x y : Fin b × Fin d => H' x.1 y.1 ∧ F x.2 y.2))\n\ndef WangQinXiaLoopless.StablePair {V W : Type} (G : SimpleGraph V) (H : SimpleGraph W) : Prop :=\n  ∀ f : WangQinXiaLoopless.directProduct G H ≃g WangQinXiaLoopless.directProduct G H,\n    ∃ (α : G ≃g G) (β : H ≃g H), ∀ p : V × W, f p = (α p.1, β p.2)\n\ndef WangQinXiaLoopless.StableGraph {V : Type} (G : SimpleGraph V) : Prop :=\n  WangQinXiaLoopless.StablePair G (⊤ : SimpleGraph (Fin 2))\n\ndef WangQinXiaLoopless.Nontrivial {V W : Type} (G : SimpleGraph V) (H : SimpleGraph W) : Prop :=\n  WangQinXiaLoopless.Coprime G H ∧ G.Connected ∧ H.Connected ∧\n    WangQinXiaLoopless.TwinFree G ∧ WangQinXiaLoopless.TwinFree H ∧\n    ((G.IsBipartite ∧ ¬ H.IsBipartite) ∨ (¬ G.IsBipartite ∧ H.IsBipartite))\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V W : Type) [Fintype V] [Fintype W] (Γ : SimpleGraph V) (sigma : SimpleGraph W),\n    WangQinXiaLoopless.Nontrivial Γ sigma → sigma.IsBipartite →\n      (WangQinXiaLoopless.StablePair Γ sigma ↔ WangQinXiaLoopless.StableGraph Γ)\n",
+    "state": "preparing",
+    "target_digest": "3c7dbc837e4f8ba17ec80d2bebc6d9a4c18eb41ab7c17f9cea743c93bae7f90a"
+  },
+  "target_id": "proposition"
+}

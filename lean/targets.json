@@ -24,6 +24,30 @@
           "value": "该猜想询问，能否仅借助非二分因子的典范二重覆盖判定任意无自环非平凡图对的稳定性。答案取决于定理 1.4(a) 的逆命题。"
         }
       },
+      "review": {
+        "boundary_cases": "The common factor order is strictly greater than one. Connectedness excludes empty factors, and the remaining conditions still apply to singleton inputs.",
+        "correspondence": {
+          "conclusion": "The target states both directions of the equivalence. Theorem One Point Four gives the direction from pair stability and gives conditional converses.",
+          "correspondence": "Finite types, arbitrary symmetric auxiliary relations, relation isomorphisms, and graph automorphisms implement the corresponding source notions.",
+          "definitions": "The direct product uses an edge in each coordinate. Stability means each automorphism is componentwise. For one graph the partner is the complete graph on two vertices.",
+          "hypotheses": "Both graphs are finite, loopless, connected and twin-free. They are coprime for the direct product, and the second is the unique bipartite factor.",
+          "reviewer": "site-review-GpsrpyKH7GzG7O_AKsqsJv8kSrJCei_93E5iDRcFhQI",
+          "scope": "The assertion is the loopless conjecture on page two. The related classification and criterion questions have independent open scopes.",
+          "source_statement": "Wang, Qin, and Xia ask for the equivalence between pair stability and first-graph stability in every nontrivial loopless pair with bipartite second graph."
+        },
+        "dependencies": "The target uses Mathlib and its own declarations for direct product, twin-freeness, coprimality, both kinds of stability, and nontriviality.",
+        "domains": "The inputs are finite undirected loopless simple graphs. All three auxiliary graphs in the coprimality test may have loops.",
+        "evidence": {
+          "audit_sha256": "fec58b3395103cf2536c830baeae414f747234b07426e60be1da241c5e30b4d6",
+          "owner_pull_request": 2,
+          "proposal_sha256": "5a9fa7627ec59d7992e2ff1212b80cbc868c1e7c71a276e3d9be0930a4880dd1"
+        },
+        "nonvacuity": "The triangle paired with the complete two-vertex graph satisfies the hypotheses. The archived refutation exhibits a separate qualifying twelve-by-four example.",
+        "preparer": "site-publication-54112c748c5d4cdd681ff64fed3bee94c47360ab",
+        "reviewer": "site-review-GpsrpyKH7GzG7O_AKsqsJv8kSrJCei_93E5iDRcFhQI",
+        "source_sha256": "73a78bf5efe89cfc4dd69d8de7e6e3b21a52775bf466896768dc3b2584edc6e7",
+        "target_digest": "3c7dbc837e4f8ba17ec80d2bebc6d9a4c18eb41ab7c17f9cea743c93bae7f90a"
+      },
       "source": {
         "authors": [
           "Xiaomeng Wang",
@@ -36,7 +60,7 @@
         "revision": "54112c748c5d4cdd681ff64fed3bee94c47360ab",
         "sha256": "73a78bf5efe89cfc4dd69d8de7e6e3b21a52775bf466896768dc3b2584edc6e7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3c7dbc837e4f8ba17ec80d2bebc6d9a4c18eb41ab7c17f9cea743c93bae7f90a"
     }
   }

@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Empty and singleton carriers are expressible at the binder. Connectedness requires inhabited graphs, and the other premises still apply to singletons.",
+      "clause": "finite-loopless-graphs",
+      "conclusion": "The statement ranges over all such ordered pairs of graphs, with arbitrary finite vertex labels and orders.",
+      "definitions": "A simple graph uses a symmetric irreflexive adjacency predicate, which excludes loops and represents each edge at most once.",
+      "dependencies": "Fintype supplies finite vertex types and Mathlib SimpleGraph supplies symmetric irreflexive adjacency.",
+      "hypotheses": "Finiteness and looplessness are encoded in the parameters. Connectedness is required by the later premise.",
+      "nonvacuity": "The triangle and the complete graph on two vertices both inhabit the intended domain and satisfy the nontriviality premises.",
+      "quantifiers": "Both vertex types are universally bound, with finite type instances and arbitrary simple graphs on those types.",
+      "scope_and_credit": "Page one permits loops by default. Conjecture One Point Three explicitly excludes loops in the two input graphs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An edge in just one coordinate is insufficient. Repetition of either coordinate prevents product adjacency.",
+      "clause": "direct-product",
+      "conclusion": "The Lean edge predicate imposes precisely the two adjacency requirements of the source direct product.",
+      "definitions": "Product adjacency is the conjunction of first-coordinate and second-coordinate adjacency.",
+      "dependencies": "Only factor adjacency, symmetry and irreflexivity are used to construct the product.",
+      "hypotheses": "Both input graphs are simple. Their graph axioms give symmetry and absence of loops in the product.",
+      "nonvacuity": "An edge in each factor gives an edge in the product, as for the triangle and the graph on two vertices with one edge.",
+      "quantifiers": "The edge rule applies to every pair of points in the Cartesian product of the two vertex sets.",
+      "scope_and_credit": "Page one gives the direct product used in the conjecture. The Cartesian graph product defined later has a different edge rule.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The coordinate labels remain ordered. A map qualifies only when its actual action is expressible by these two factor maps.",
+      "clause": "pair-stability",
+      "conclusion": "No product automorphism escapes the factor action exactly when the pair is stable in the source sense.",
+      "definitions": "The graph self-isomorphisms act on vertices, and agreement at each vertex expresses membership in the componentwise action.",
+      "dependencies": "This uses the frozen direct product and Mathlib graph isomorphisms for the factors and their product.",
+      "hypotheses": "The definition uses the direct product of the two simple graphs and is available before the nontriviality conditions are imposed.",
+      "nonvacuity": "The product identity comes from the two identities. The fixed refutation supplies a product automorphism outside the componentwise action.",
+      "quantifiers": "For each product automorphism there is a pair of factor automorphisms that agrees with it at every product vertex.",
+      "scope_and_credit": "This is the equality case of the natural automorphism group inclusion in the first displayed equation on page one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The second factor in this definition is fixed independently of the variable second factor in the conjecture.",
+      "clause": "graph-stability",
+      "conclusion": "The queried graph is stable exactly when its pair with the complete loopless graph on two vertices is stable.",
+      "definitions": "The top simple graph on a two-element carrier joins the two distinct vertices and has no loops.",
+      "dependencies": "The definition uses the frozen pair-stability predicate and the top Mathlib simple graph on the two-element finite type.",
+      "hypotheses": "Using the auxiliary graph in this definition imposes no additional conditions on the input graph.",
+      "nonvacuity": "The auxiliary graph has an edge, and the construction gives the canonical double cover of a loopless graph.",
+      "quantifiers": "For each graph the auxiliary second factor in the test is the same complete graph on two vertices.",
+      "scope_and_credit": "The paper gives this equivalence on page one and attributes the earlier single-graph definition to reference seven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Injectivity holds for a singleton. Two isolated vertices would have the same empty neighborhood and violate the condition.",
+      "clause": "twin-free",
+      "conclusion": "Distinct vertices have different open neighborhoods, as required by the paper’s twin-free definition.",
+      "definitions": "The neighborhood is the set of adjacent vertices, which is open because the graph is loopless.",
+      "dependencies": "The formula uses Mathlib’s neighbor set operation and ordinary function injectivity.",
+      "hypotheses": "The same injectivity property is required separately of both graphs in the nontriviality premise.",
+      "nonvacuity": "The triangle has different open neighborhoods at every vertex. The complete graph on two vertices has distinct singleton neighborhoods.",
+      "quantifiers": "Injectivity tests every pair of vertices of the input graph, so equal neighborhood sets force equal vertices.",
+      "scope_and_credit": "The twin-free condition agrees with the first sentence of the twin-free and coprimality paragraph on page one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A common factor of order one is outside the test. An empty cofactor cannot witness a decomposition of a connected graph.",
+      "clause": "direct-coprimality",
+      "conclusion": "Coprimality excludes simultaneous isomorphisms to direct products sharing that common factor.",
+      "definitions": "Every finite auxiliary carrier can be relabeled by its finite ordinal. The symmetric adjacency relations permit diagonal entries.",
+      "dependencies": "The definition uses finite carriers, symmetric relations and relation isomorphisms to the coordinatewise product relations.",
+      "hypotheses": "Both decompositions use the same common factor of order strictly greater than one, with independent cofactors.",
+      "nonvacuity": "Relation isomorphisms preserve vertex counts. Input orders three and two have no shared divisor greater than one.",
+      "quantifiers": "The negated existence quantifier ranges over three sizes, three symmetric adjacency relations, and both product isomorphism witnesses.",
+      "scope_and_credit": "The page-one loop convention applies to the common factor and both cofactors, even for the loopless conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Pairs with both factors bipartite or both factors nonbipartite fail nontriviality. Either orientation is allowed in the definition itself.",
+      "clause": "nontrivial",
+      "conclusion": "The conjunction yields the complete nontriviality condition of Definition One Point One.",
+      "definitions": "The conjunction expresses direct coprimality, connectedness, twin-freeness, and the two exclusive bipartiteness cases.",
+      "dependencies": "The local coprimality and neighborhood definitions combine with Mathlib connectedness and bipartiteness.",
+      "hypotheses": "Exactly one factor is bipartite. The following premise selects the second factor, which makes the first nonbipartite.",
+      "nonvacuity": "The triangle and the complete graph on two vertices are connected and twin-free, with coprime orders and exactly one bipartite factor.",
+      "quantifiers": "The premise concerns each ordered pair and requires connectedness and twin-freeness separately for both graphs.",
+      "scope_and_credit": "The conditions come from Definition One Point One, which is invoked by the wording of the original conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The second-factor hypothesis determines the orientation, without introducing an extra minimum order for either factor.",
+      "clause": "conjecture-biconditional",
+      "conclusion": "The biconditional includes both directions. The paper establishes the implication from pair stability, and the fixed result contradicts the converse.",
+      "definitions": "The left side tests pair stability. The right side tests first-graph stability through the fixed two-vertex second factor.",
+      "dependencies": "The frozen claim depends on Mathlib and its own graph definitions. The separate solution cites the fixed refutation.",
+      "hypotheses": "The two premises are the complete nontriviality predicate and the explicit bipartiteness of the second graph.",
+      "nonvacuity": "The archived counterexample satisfies both premises and has a stable first graph with an unstable product pair.",
+      "quantifiers": "Every pair of finite loopless graphs is quantified subject to nontriviality and second-factor bipartiteness.",
+      "scope_and_credit": "The authors pose the loopless equivalence. The earlier question asks for additional conditions and has a separate source coordinate.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5a9fa7627ec59d7992e2ff1212b80cbc868c1e7c71a276e3d9be0930a4880dd1",
+  "repository": "lean4human/L4H-20261210-041311-F506-WangQinXiaLooplessStability",
+  "reviewer_operation": "site-review-GpsrpyKH7GzG7O_AKsqsJv8kSrJCei_93E5iDRcFhQI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The eight clauses account for the entire conjecture and its definitions. The graph carriers, direct product, pair stability, single-graph stability, neighborhood injectivity, direct coprimality with auxiliary loops, all nontriviality conditions, and separate second-factor bipartiteness precede or determine the two sides of the equivalence. The exact anchors come from the current README and frozen target. The paper supplies the forward implication, and the fixed refutation contradicts the converse. The second graph’s binder rename preserves each obligation.",
+  "source_digest": "73a78bf5efe89cfc4dd69d8de7e6e3b21a52775bf466896768dc3b2584edc6e7",
+  "target_id": "proposition"
+}
