@@ -29,6 +29,6 @@ def WangQinXiaLoopless.Nontrivial {V W : Type} (G : SimpleGraph V) (H : SimpleGr
     ((G.IsBipartite ∧ ¬ H.IsBipartite) ∨ (¬ G.IsBipartite ∧ H.IsBipartite))
 
 def wishpool_target_prop : Prop :=
-  ∀ (V W : Type) [Fintype V] [Fintype W] (Γ : SimpleGraph V) (Σ : SimpleGraph W),
-    WangQinXiaLoopless.Nontrivial Γ Σ → Σ.IsBipartite →
-      (WangQinXiaLoopless.StablePair Γ Σ ↔ WangQinXiaLoopless.StableGraph Γ)
+  ∀ (V W : Type) [Fintype V] [Fintype W] (Γ : SimpleGraph V) (sigma : SimpleGraph W),
+    WangQinXiaLoopless.Nontrivial Γ sigma → sigma.IsBipartite →
+      (WangQinXiaLoopless.StablePair Γ sigma ↔ WangQinXiaLoopless.StableGraph Γ)
